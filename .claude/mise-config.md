@@ -24,6 +24,7 @@
 1. Squash-merge this branch's pull request: `gh pr merge --squash`.
 2. Sync main: `git switch main && git pull --ff-only origin main`.
 3. Delete the branch locally and on the remote: `git branch -D <branch>`, `git push origin --delete <branch>` (skip the remote delete if it is already gone), and `git update-ref -d refs/review/<branch>` if that ref exists.
-4. Install dependencies: `yarn install`.
-5. Deploy the app: `yarn tauri build`, quit the running app (`osascript -e 'quit app "AYDY"'`), replace `/Applications/AYDY.app` with `src-tauri/target/release/bundle/macos/AYDY.app`, then `open /Applications/AYDY.app`.
-6. Deploy the extension: `yarn package-extension`, then `code --install-extension` the newest `extension/aydy-companion-*.vsix`.
+4. Bump the patch version on main (e.g. `0.1.0` → `0.1.1`) in `package.json`, `extension/package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, the `aydy` package entry in `src-tauri/Cargo.lock`, and the `aydy-companion-<version>.vsix` filenames in `README.md` and `extension/README.md`. All must carry the same version. Commit `Bump version to <version>` and `git push origin main`.
+5. Install dependencies: `yarn install`.
+6. Deploy the app: `yarn tauri build`, quit the running app (`osascript -e 'quit app "AYDY"'`), replace `/Applications/AYDY.app` with `src-tauri/target/release/bundle/macos/AYDY.app`, then `open /Applications/AYDY.app`.
+7. Deploy the extension: `yarn package-extension`, then `code --install-extension extension/aydy-companion-<version>.vsix` with the version from step 4.
